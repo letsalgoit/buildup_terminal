@@ -1,0 +1,11 @@
+{
+  "version": "1.1.17",
+  "notes": "- Back Results: futures data now shows correctly (derived from monthly option expiry)\n- Workspace Apply: buildup filters now restore correctly when reopening windows\n- Buildup OI: circle on the highest value in each raw LB / LU / SB / SC column\n- Buildup OI: 'As of' time input â€” select a time and see exactly what the data looked like then",
+  "pub_date": "2026-12-04T00:00:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY01FK2NZa3ZqcFIybmlwMFdLNkxlZXBXTGFqOVhuUjRMM0QvU05Db3lDb25lcG9Lby9UL3hxWVhGNXBNMCttRlBrQWpSdjNuUWFlVmVCeG8rNjMwcUl6aGVXajBMN0FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzI1NzI5CWZpbGU6QnVpbGR1cCBUZXJtaW5hbF8xLjEuMTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4xNwpTMmZ1cWRBQkxPNmxLTGZNUEFPZ1RveVdzamlBeGtMVTl0U3pMM0phRm83Q2E5bGRQU2lVZ2w1Q1NQRnFyQ1pqTmg4QlhsNFU4c01IQ2NEbWs0d1FCUT09Cg==",
+      "url": "https://github.com/letsalgoit/buildup_terminal/releases/download/v1.1.17/Buildup.Terminal_1.1.17_x64-setup.exe"
+    }
+  }
+}
