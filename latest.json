@@ -1,0 +1,11 @@
+{
+  "version": "0.8.0",
+  "notes": "Buildup-OI panel & Futures bar fix",
+  "pub_date": "2026-10-31T04:30:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUa1hPVTBuRi94ZEtpemZ2dVZUeFcvc2xoUWFRYWZLWWsrYjg5aXJMT1o3T0loY0xxR3JRVm5IdGlEVWNIbnFFSUZyUlV3aEh4djZMYUxxWlpxWFJpYUtkRnlEYitVaFE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzNDQ0MDMzCWZpbGU6QnVpbGR1cCBUZXJtaW5hbF8wLjguMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC44LjAKMnRYcmxkRzBDQkJab3R1aFlEejVQdVJVMm16N3NqTlBUNmxKeTgzWTNpb0FDV3RnUnZpaWpCQy9PT1UvVkQ1Y1kzb01KU2dQNlBHZDBFVXN1VUZlQVE9PQo=",
+      "url": "https://github.com/letsalgoit/buildup_terminal/releases/download/v0.8.0/Buildup.Terminal_0.8.0_x64-setup.exe"
+    }
+  }
+}

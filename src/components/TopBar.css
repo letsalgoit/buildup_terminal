@@ -1,0 +1,55 @@
+#top-bar {
+  height: 40px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: var(--header-bar);
+  color: var(--header-bar-text);
+  border-bottom: 2px solid var(--brand-green);
+}
+
+.dw-logo-area {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-right: 14px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.dw-logo {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.top-bar-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-action-btn {
+  background: none;
+  border: 1px solid var(--border, #444);
+  color: var(--header-bar-text, #ccc);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  letter-spacing: 0.01em;
+}
+.topbar-action-btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--accent, #22c55e);
+  color: var(--accent, #22c55e);
+}
+.topbar-action-btn:active {
+  background: rgba(34,197,94,0.15);
+}
+

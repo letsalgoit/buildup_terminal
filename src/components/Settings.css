@@ -1,0 +1,263 @@
+.app-settings {
+  position: relative;
+}
+
+.settings-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: 3px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.settings-popover {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 280px;
+  /* Never run off the bottom of the screen - cap the height and scroll inside. */
+  max-height: 85vh;
+  overflow-y: auto;
+  /* Above every analysis window. Windows get incrementing z-indexes from ~10 up (WindowManager
+     bringToFront), so the settings popover must sit far above any it could reach, while staying
+     below the alert toasts (200000). */
+  z-index: 150000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-badge-ok {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--brand-green-dark, #1b7a45);
+  /* Its own light-green background, not borrowed from a buildup-label variable - --lb-bg used
+     to be light green too (coincidentally, back when LB itself was the "bullish green" color)
+     but now means blue, so reusing it here would have silently mismatched this OK badge's own
+     green text against a blue background. */
+  background: #e3f5e9;
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.settings-badge-missing {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--warn, #a05a00);
+  background: #fff3d6;
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.settings-hint {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.settings-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2px 0;
+}
+
+.settings-popover label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.settings-popover button {
+  background: var(--accent);
+  border: none;
+  color: white;
+  padding: 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.settings-popover button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Reset-to-default link in each section header. */
+.settings-reset {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted, #6b7280);
+  border-radius: 3px;
+  padding: 1px 7px;
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.settings-reset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Buildup color grid: label column + Call/Put/Fut color swatches. */
+.settings-color-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr 1fr;
+  gap: 5px 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+.scg-head {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.scg-corner {
+  content: "";
+}
+.scg-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.scg-color {
+  width: 100%;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  background: none;
+}
+
+/* #3 Each side cell = base color swatch + an "M" toggle that opens its moneyness band editor. */
+.scg-cell {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.scg-cell .scg-color {
+  flex: 1;
+  min-width: 0;
+}
+.scg-mnc {
+  flex-shrink: 0;
+  width: 18px;
+  height: 20px;
+  padding: 0;
+  font-size: 9.5px;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--muted, #6b7280);
+  cursor: pointer;
+  line-height: 1;
+}
+.scg-mnc-on {
+  border-color: var(--brand-green, #1e8e3e);
+  color: var(--brand-green-dark, #1b7a45);
+  background: #e3f5e9;
+}
+.scg-mnc-editing {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.settings-mnc-editor {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-header, rgba(0, 0, 0, 0.03));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Moneyness range color settings. */
+.settings-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.settings-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+}
+.settings-band-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.settings-band-row select,
+.settings-band-row input[type="number"] {
+  font-size: 11px;
+  padding: 2px 4px;
+}
+.settings-band-row input[type="number"] {
+  width: 44px;
+}
+
+.settings-preset-save {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.settings-preset-save input {
+  flex: 1;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.settings-preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+.settings-preset-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--bg-secondary, #f3f4f6);
+  font-size: 12px;
+}
+.settings-preset-name {
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-preset-row button {
+  font-size: 11px;
+  padding: 2px 8px;
+}

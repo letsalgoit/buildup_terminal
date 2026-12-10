@@ -1,0 +1,107 @@
+.market-watch {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mw-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.mw-search {
+  flex: 1;
+}
+
+.mw-add {
+  position: relative;
+  width: 180px;
+}
+
+.mw-add-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  margin: 2px 0 0;
+  padding: 2px 0;
+  list-style: none;
+  z-index: 5;
+  max-height: 200px;
+  overflow: auto;
+}
+
+.mw-add-results li {
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.mw-add-results li:hover {
+  background: var(--row-hover);
+}
+
+.mw-table-head,
+.mw-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr 1fr;
+  gap: 4px;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.mw-table-head {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.mw-table-head .sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.mw-table-head .sortable:hover {
+  color: var(--text-primary);
+}
+
+.mw-table-body {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.mw-row {
+  height: 28px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.mw-row:hover {
+  background: var(--row-hover);
+}
+
+.mw-col-symbol {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mw-offline-banner {
+  padding: 4px 10px;
+  font-size: 11px;
+  text-align: center;
+  background: var(--warn-bg, #3a3000);
+  color: var(--warn-text, #ffd666);
+  border-bottom: 1px solid var(--border);
+}

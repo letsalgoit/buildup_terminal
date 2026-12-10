@@ -1,0 +1,32 @@
+.buildup-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+}
+
+.buildup-lb,
+.buildup-slb {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+}
+.buildup-sb,
+.buildup-ssb {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+.buildup-lu {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+.buildup-sc {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+}
+.buildup-nb {
+  color: var(--text-muted);
+  background: transparent;
+}

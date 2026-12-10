@@ -1,0 +1,140 @@
+.ag-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.ag-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 36px 40px;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ag-logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f1f5f9;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.ag-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f1f5f9;
+  text-align: center;
+}
+
+.ag-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.ag-qr {
+  width: 180px;
+  height: 180px;
+  border-radius: 8px;
+  margin: 8px 0 4px;
+  border: 3px solid #fff;
+}
+
+.ag-key-label {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.ag-key {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+  background: #0f172a;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-align: center;
+  word-break: break-all;
+}
+
+.ag-digits-row {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  cursor: text;
+}
+
+.ag-digit {
+  width: 44px;
+  height: 52px;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f1f5f9;
+  font-family: "Courier New", monospace;
+  background: #0f172a;
+  transition: border-color 0.15s;
+  user-select: none;
+}
+
+.ag-digit-cursor {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.ag-digit-filled {
+  border-color: #475569;
+}
+
+.ag-hidden {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  cursor: text;
+  font-size: 1px;
+  color: transparent;
+  background: transparent;
+  border: none;
+  outline: none;
+  caret-color: transparent;
+}
+
+.ag-error {
+  color: #f87171;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+@keyframes ag-shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-8px); }
+  35%       { transform: translateX(8px); }
+  55%       { transform: translateX(-5px); }
+  75%       { transform: translateX(5px); }
+}
+
+.ag-shake {
+  animation: ag-shake 0.5s ease;
+}

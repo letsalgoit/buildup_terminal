@@ -1,0 +1,264 @@
+/* Ported from Buildup_v1's shell.css: #sidebar, .sb- rules, and .oc-watchlist-popover. */
+
+#sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sb-toolbar-row {
+  display: flex;
+  gap: 6px;
+  margin: 8px;
+  flex-shrink: 0;
+  position: relative;
+}
+.sb-new-window-btn {
+  flex: 1;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.sb-new-window-btn:hover {
+  background: var(--brand-green-dark);
+}
+.sb-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sb-tab {
+  flex: 1;
+  background: var(--panel-header);
+  border: none;
+  border-right: 1px solid var(--border);
+  padding: 7px 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sb-tab:last-child {
+  border-right: none;
+}
+.sb-tab-active {
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.sb-tab:hover {
+  color: var(--text);
+}
+
+.sb-search {
+  margin: 6px 8px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+
+.sb-sort-row {
+  display: flex;
+  gap: 4px;
+  margin: 0 8px 6px;
+  flex-shrink: 0;
+}
+
+.sb-sort-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-header);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+.sb-sort-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sb-sort-active {
+  background: var(--panel);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.sb-list {
+  flex: 1;
+  overflow-y: auto;
+}
+.sb-empty {
+  padding: 14px;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.sb-row {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f1f2f5;
+  cursor: pointer;
+  position: relative;
+}
+.sb-row:hover {
+  background: #f3f6fb;
+}
+.sb-row-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.sb-symbol {
+  font-weight: 700;
+  color: var(--text);
+}
+.sb-add-btn {
+  flex-shrink: 0;
+}
+.sb-ltp {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.sb-pricechg {
+  font-weight: 600;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.sb-row-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.sb-oi {
+  font-variant-numeric: tabular-nums;
+}
+.sb-oichg {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.oc-add-btn {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: white;
+  border-radius: 3px;
+  width: 18px;
+  height: 18px;
+  line-height: 1;
+  cursor: pointer;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.oc-add-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.oc-watchlist-popover {
+  position: absolute;
+  top: 100%;
+  right: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(20, 30, 60, 0.2);
+  padding: 4px;
+  display: flex;
+  gap: 3px;
+  z-index: 1000;
+  margin-top: 2px;
+}
+.oc-watchlist-popover button {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 3px;
+  padding: 3px 7px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.oc-watchlist-popover button:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Offline/cached-data notice - blue-grey pill, matching AnalysisWindow's .oc-offline-note so the
+   "this is cached, not live" cue reads consistently across the app. */
+.sb-offline-note {
+  background: #eef2fb;
+  color: #3b5ba5;
+  border: 1px solid #c3d0ec;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin: 0 6px 5px;
+  text-align: center;
+}
+
+/* Lot size shown inline after the symbol, small and muted. */
+.sb-lot {
+  font-size: 9px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Buildup filter chips (multi-select). */
+.sb-buildup-filter {
+  display: flex;
+  gap: 3px;
+  padding: 0 6px 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sb-bf-chip {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sb-bf-chip:hover {
+  border-color: var(--accent);
+}
+.sb-bf-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.sb-bf-clear {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+  padding: 2px 4px;
+}
+
+/* Toolbar row holds the New Window button and the live connection badge. */
+.sb-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}

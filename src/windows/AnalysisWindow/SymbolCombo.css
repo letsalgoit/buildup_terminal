@@ -1,0 +1,39 @@
+.oc-symbol-combo {
+  position: relative;
+}
+.oc-symbol-combo input {
+  min-width: 108px;
+}
+.oc-symbol-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 220px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(20, 30, 60, 0.18);
+  z-index: 1000;
+  margin-top: 2px;
+}
+.oc-symbol-row {
+  display: flex;
+  align-items: center;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 11.5px;
+  border-bottom: 1px solid #f1f2f5;
+}
+.oc-symbol-row:hover {
+  background: #f3f6fb;
+}
+.oc-symbol-row .oc-sym-name {
+  font-weight: 600;
+}
+.oc-symbol-row-empty {
+  padding: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}

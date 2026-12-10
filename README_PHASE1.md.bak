@@ -1,0 +1,7 @@
+# Desktop client (Phase 2 — not yet implemented)
+
+Tauri + React + TypeScript, per the approved architecture. Directory structure is scaffolded
+(`src/`, `src-tauri/`) but contains no application code yet.
+
+See `../docs/API_CONTRACT.md` and `../docs/SYNC_CONTRACT.md` for the backend contract this client
+will build against.

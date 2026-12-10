@@ -1,0 +1,59 @@
+#oc-alert-stack {
+  position: fixed;
+  right: 14px;
+  bottom: 50px;
+  z-index: 200000;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  max-width: 320px;
+}
+#oc-alert-clear-all {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 200000;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(20, 30, 60, 0.18);
+}
+#oc-alert-clear-all:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.oc-alert-toast {
+  position: relative;
+  padding: 10px 28px 10px 12px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 14px rgba(20, 30, 60, 0.25);
+}
+.oc-alert-pos {
+  background: #1b7a3d;
+}
+.oc-alert-neg {
+  background: #b3261e;
+}
+.oc-alert-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: white;
+  opacity: 0.8;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+.oc-alert-close:hover {
+  opacity: 1;
+}

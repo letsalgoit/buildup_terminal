@@ -1,0 +1,118 @@
+/**
+ * Let's AlgoIt brand palette - ported directly from Buildup_v1's desktop/ui/css/shell.css
+ * (:root block) to keep visual identity unchanged in the rebuild: black/near-black text and
+ * chrome, signature green accent, white panels, no blue anywhere.
+ */
+:root {
+  --brand-green: #1b9c5b;
+  --brand-green-dark: #157a48;
+  --brand-black: #111214;
+
+  --bg: #eef0ee;
+  --panel: #ffffff;
+  --panel-header: #f5f7f5;
+  --header-bar: #ffffff;
+  --header-bar-text: #111214;
+  --border: #d8dcd8;
+  --border-strong: #b7bdb8;
+  --text: #16181a;
+  --muted: #5c6560;
+  --accent: var(--brand-green);
+  --ok: #1b9c5b;
+  --warn: #b06a00;
+  --bad: #c62828;
+  --unknown: #9aa3b0;
+
+  /* Moneyness */
+  --itm-bg: #fff6dd;
+  --otm-bg: #ffffff;
+  --atm-bg: #e2f5ea;
+  --atm-border: var(--brand-green);
+
+  /* Buildup labels - fixed per-label colors, not side-dependent (see lib/buildup/direction.ts).
+     "Strong" (SLB/SSB) is no longer assigned at all - see buildup.py - so those variables were
+     removed rather than left as unused dead weight. */
+  --lb-bg: #e5edff;
+  --lb-fg: #2563eb;
+  --sc-bg: #e3f5e8;
+  --sc-fg: #1e8e3e;
+  --sb-bg: #fdecea;
+  --sb-fg: #c62828;
+  --lu-bg: #fff4e5;
+  --lu-fg: #b45309;
+  --nb-bg: #eef0f3;
+  --nb-fg: #6b7280;
+
+  --font-mono: "SF Mono", "Cascadia Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12.5px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Toggled on <body> for the duration of a window drag/resize - without this, a fast mouse
+ * movement naturally starts highlighting text/table cells underneath the cursor. */
+body.dw-dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.text-up,
+.oc-oichg-pos {
+  color: var(--ok);
+}
+.text-down,
+.oc-oichg-neg {
+  color: var(--bad);
+}
+.text-muted {
+  color: var(--muted);
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  font-family: inherit;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+input:focus,
+select:focus {
+  outline: 1px solid var(--accent);
+}

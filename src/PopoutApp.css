@@ -1,0 +1,8 @@
+.popout-host {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+.popout-host.oc-workspace-host > .oc-workspace {
+  height: 100%;
+}

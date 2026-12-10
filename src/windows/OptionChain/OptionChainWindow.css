@@ -1,0 +1,67 @@
+.option-chain {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.oc-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.oc-spot {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.oc-table-wrap {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.oc-table {
+  font-size: 12px;
+}
+
+.oc-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-header-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 4px 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  z-index: 1;
+}
+
+.oc-table thead tr:first-child th {
+  top: 0;
+}
+.oc-table thead tr:nth-child(2) th {
+  top: 20px;
+}
+
+.oc-strike-head,
+.oc-strike-cell {
+  background: var(--panel-header-bg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.oc-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.oc-atm-row td {
+  background: rgba(59, 130, 246, 0.08);
+}

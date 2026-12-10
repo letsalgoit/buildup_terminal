@@ -1,0 +1,38 @@
+.futures-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.fw-picker {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.fw-topbar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  padding: 14px 10px;
+}
+
+.fw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fw-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.fw-field .num {
+  font-size: 15px;
+  text-align: left;
+}

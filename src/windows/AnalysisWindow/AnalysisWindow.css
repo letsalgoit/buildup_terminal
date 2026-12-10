@@ -1,0 +1,919 @@
+/* Ported from Buildup_v1's shell.css .oc-* rules, INCLUDING the continuous --oc-scale
+ * resize-scaling (set by the ResizeObserver in AnalysisWindow.tsx as a clamped
+ * width/referenceWidth ratio) - every element stays the same proportion of the window at every
+ * size, not just at a couple of discrete breakpoints. Do not replace with fixed sizes. */
+
+.oc-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  contain: layout style;
+}
+
+.oc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--oc-scale, 1) * 4px);
+  padding: calc(var(--oc-scale, 1) * 1px) calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 2px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: calc(var(--oc-scale, 1) * 2px);
+  flex-wrap: wrap;
+  row-gap: calc(var(--oc-scale, 1) * 4px);
+  overflow: visible;
+  flex-shrink: 0;
+}
+.oc-toolbar::-webkit-scrollbar {
+  height: 5px;
+}
+.oc-toolbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.oc-toolbar::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.oc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: calc(var(--oc-scale, 1) * 8px);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.oc-field label {
+  white-space: nowrap;
+}
+.oc-field select,
+.oc-field input {
+  padding: calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 3px);
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  min-width: calc(var(--oc-scale, 1) * 42px);
+}
+.oc-field input[data-role="date"],
+.oc-field input[type="date"] {
+  min-width: 0;
+  width: calc(var(--oc-scale, 1) * 96px);
+}
+
+.oc-time-range {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: calc(var(--oc-scale, 1) * 9px);
+}
+.oc-time-sel {
+  min-width: 0 !important;
+  padding: 1px 2px !important;
+  font-size: calc(var(--oc-scale, 1) * 9px) !important;
+}
+
+.oc-apply-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: calc(var(--oc-scale, 1) * 3px) calc(var(--oc-scale, 1) * 7px);
+  font-size: calc(var(--oc-scale, 1) * 9.5px);
+  font-weight: 700;
+  cursor: pointer;
+  height: fit-content;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+.oc-apply-btn:hover {
+  background: var(--brand-green-dark);
+}
+.oc-apply-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.oc-mode-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  align-self: flex-end;
+  flex-shrink: 0;
+}
+.oc-mode-btn {
+  background: var(--panel);
+  border: none;
+  padding: calc(var(--oc-scale, 1) * 3px) calc(var(--oc-scale, 1) * 6px);
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+.oc-mode-btn:last-child {
+  border-right: none;
+}
+.oc-mode-active {
+  background: var(--accent);
+  color: white;
+}
+
+.oc-market-note {
+  background: #fff8e6;
+  color: var(--warn);
+  border: 1px solid #f0dca0;
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  flex-shrink: 0;
+}
+/* Offline/cached-data notice - blue-grey, distinct from the amber market/error note so "this is
+   cached, not live" reads differently from a genuine load failure. */
+.oc-offline-note {
+  background: #eef2fb;
+  color: #3b5ba5;
+  border-color: #c3d0ec;
+}
+
+.oc-futures {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+  background: var(--panel-header);
+}
+.oc-futures-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--oc-scale, 1) * 5px) calc(var(--oc-scale, 1) * 8px);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.oc-futures-title {
+  font-weight: 700;
+  font-size: calc(var(--oc-scale, 1) * 13px);
+  color: var(--brand-black);
+}
+.oc-futures-live {
+  font-size: calc(var(--oc-scale, 1) * 12px);
+  color: var(--muted);
+}
+.oc-futures-live b {
+  color: var(--text);
+}
+.oc-futures-scroll {
+  overflow-x: auto;
+}
+.oc-futures-scroll .oc-table th {
+  position: static;
+  padding: calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 4px);
+  font-size: calc(var(--oc-scale, 1) * 10px);
+}
+.oc-futures-scroll .oc-table td {
+  padding: calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 4px);
+  font-size: calc(var(--oc-scale, 1) * 11.5px);
+}
+.oc-futures-scroll .oc-table thead tr:nth-child(1) th {
+  font-size: calc(var(--oc-scale, 1) * 11px);
+  padding: calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 4px);
+}
+
+/* Flex-row wrapper housing the chain panes + optional Buildup OI sidebar */
+.oc-chain-layout {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 4px;
+}
+
+.oc-chain {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Buildup OI sidebar — fixed width, scrollable, sits to the right of the chain */
+.oc-buildup-resizer {
+  width: 5px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  background: transparent;
+  border-left: 2px solid var(--border);
+  border-right: 2px solid var(--border);
+  transition: border-color 0.15s;
+}
+.oc-buildup-resizer:hover,
+.oc-buildup-resizer:active {
+  border-color: var(--accent);
+}
+.oc-buildup-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--panel, #fff);
+}
+
+.oc-buildup-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-header, #f8fafc);
+  flex-shrink: 0;
+}
+
+.oc-buildup-sidebar-title {
+  font-size: calc(var(--oc-scale, 1) * 11px);
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.oc-buildup-sidebar-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.oc-buildup-sidebar-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-size: calc(var(--oc-scale, 1) * 11px);
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+}
+.oc-buildup-sidebar-btn:hover {
+  background: var(--hover-bg, rgba(0,0,0,0.06));
+  color: var(--text);
+}
+.oc-buildup-sidebar-btn-active {
+  background: var(--accent) !important;
+  color: white !important;
+  border-color: transparent;
+}
+
+.oc-pane {
+  overflow: auto;
+  min-height: 0;
+  position: relative;
+}
+.oc-pane-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.oc-pane-center {
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-left: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+.oc-pane-calls,
+.oc-pane-puts {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Always-visible, generously-sized scrollbars - an auto-hide native scrollbar is easy to miss
+ * entirely on a dense table like this. */
+.oc-pane-scroll,
+.oc-pane-center {
+  scrollbar-width: auto;
+  scrollbar-color: var(--border-strong) var(--panel-header);
+}
+.oc-pane-scroll::-webkit-scrollbar,
+.oc-pane-center::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+.oc-pane-scroll::-webkit-scrollbar-track,
+.oc-pane-center::-webkit-scrollbar-track {
+  background: var(--panel-header);
+}
+.oc-pane-scroll::-webkit-scrollbar-thumb,
+.oc-pane-center::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
+  border: 2px solid var(--panel-header);
+}
+.oc-pane-scroll::-webkit-scrollbar-thumb:hover,
+.oc-pane-center::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-green);
+}
+
+.oc-table {
+  border-collapse: collapse;
+  width: max-content;
+  font-size: calc(var(--oc-scale, 1) * 11.5px);
+}
+.oc-table th,
+.oc-table td {
+  padding: calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 4px);
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid #eef0f3;
+}
+/* Enforce uniform row heights across the three separate slab/center tables so they stay
+ * vertically aligned. Without this, rows with a BuildupBadge span vs plain "—" text have
+ * slightly different heights, causing the slab and center panes to drift apart on scroll. */
+.oc-table tbody td {
+  height: calc(var(--oc-scale, 1) * 22px);
+}
+.oc-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-header);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: calc(var(--oc-scale, 1) * 10px);
+  z-index: 2;
+}
+.oc-table thead tr:nth-child(1) th {
+  top: 0;
+}
+.oc-table thead tr:nth-child(2) th {
+  top: 18px;
+}
+.oc-center-table th,
+.oc-center-table td {
+  text-align: center;
+}
+
+/* Slab boundary: a thick, high-contrast divider so adjacent time slabs never blur together. */
+.oc-slab-start {
+  border-left: 6px solid var(--brand-black);
+  box-shadow: -2px 0 0 0 var(--panel);
+}
+.oc-table thead tr:nth-child(1) th {
+  font-size: calc(var(--oc-scale, 1) * 11px);
+  font-weight: 800;
+  color: var(--brand-black);
+  background: #e9ece9;
+  border-bottom: 1px solid var(--border-strong);
+  letter-spacing: 0.02em;
+}
+.oc-table thead tr:nth-child(1) th.oc-slab-start {
+  border-left-color: var(--brand-black);
+}
+th.oc-slab-current {
+  background: #dcf0e3 !important;
+  color: var(--brand-green-dark);
+}
+.oc-slab-current.oc-slab-start {
+  border-left-color: var(--brand-green) !important;
+}
+
+.oc-row-atm {
+  background: var(--atm-bg) !important;
+}
+.oc-row-atm td {
+  border-top: 2px solid var(--atm-border);
+  border-bottom: 2px solid var(--atm-border);
+}
+.oc-row-selected {
+  background: #fff2cc !important;
+}
+.oc-row-selected td {
+  border-top: 2px solid #b8860b;
+  border-bottom: 2px solid #b8860b;
+  font-size: calc(var(--oc-scale, 1) * 13px);
+  font-weight: 600;
+}
+
+.oc-cell-itm {
+  background: var(--itm-bg);
+}
+.oc-cell-otm {
+  background: var(--otm-bg);
+}
+.oc-strike-cell {
+  font-weight: 700;
+  color: var(--brand-black);
+}
+
+.oc-moneyness-badge {
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  font-weight: 700;
+  padding: calc(var(--oc-scale, 1) * 1px) calc(var(--oc-scale, 1) * 5px);
+  border-radius: 3px;
+}
+.oc-moneyness-ITM {
+  background: #ffe6a8;
+  color: #8a5a00;
+}
+.oc-moneyness-ATM {
+  background: var(--accent);
+  color: white;
+}
+.oc-moneyness-OTM {
+  background: #eef0f3;
+  color: var(--muted);
+}
+
+.oc-live-col {
+  background: #f0f8f3;
+}
+
+/* OI column: orange TEXT (not background), OI only - makes the current OI value stand out. */
+.oc-oi-text {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* #5 Circle the single highest / lowest OI in the chain, regardless of strike/side. */
+.oc-oi-high,
+.oc-oi-low {
+  border-radius: 999px;
+  padding: 0 6px;
+  font-weight: 700;
+}
+.oc-oi-high {
+  border: 1.5px solid #1e8e3e;
+  color: #1e8e3e;
+}
+.oc-oi-low {
+  border: 1.5px solid #c62828;
+  color: #c62828;
+}
+
+/* #1 Slab-history panes (calls/puts) show either 1 or 2 WHOLE time slabs, never a truncated
+   partial one - --oc-col-w is derived from --oc-scale (natural, font-matched width) and set per
+   -render from the pane width (see AnalysisWindow.tsx); table-layout:fixed makes each column
+   honor it, and the colgroup assigns that width to every slab column. */
+.oc-slab-fixed {
+  table-layout: fixed;
+  width: max-content;
+}
+.oc-slab-fixed col {
+  width: var(--oc-col-w, 80px);
+}
+.oc-slab-fixed th,
+.oc-slab-fixed td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Snap horizontal scrolling to slab boundaries so the view never rests on a half slab (#5). Each
+   slab's range header is the snap target at the start of its group. */
+.oc-pane-scroll {
+  scroll-snap-type: x mandatory;
+}
+.oc-slab-fixed thead tr:first-child th[data-ts] {
+  scroll-snap-align: start;
+}
+
+/* #7 Prev/next symbol arrows flanking the symbol combo. */
+.oc-symbol-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.oc-nav-btn {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-secondary);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: calc(var(--oc-scale, 1) * 13px);
+  line-height: 1;
+  padding: calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 5px);
+}
+.oc-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.oc-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.oc-font-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+}
+
+.oc-label-badge {
+  font-size: calc(var(--oc-scale, 1) * 9.5px);
+  font-weight: 700;
+  padding: calc(var(--oc-scale, 1) * 1px) calc(var(--oc-scale, 1) * 5px);
+  border-radius: 3px;
+  display: inline-block;
+}
+/* Fixed per-label colors (not side-dependent - see lib/buildup/direction.ts's own comment for
+   why the previous bullish/bearish-flips-on-puts scheme was replaced). */
+.oc-buildup-lb {
+  background: var(--lb-bg);
+  color: var(--lb-fg);
+}
+.oc-buildup-sc {
+  background: var(--sc-bg);
+  color: var(--sc-fg);
+}
+.oc-buildup-sb {
+  background: var(--sb-bg);
+  color: var(--sb-fg);
+}
+.oc-buildup-lu {
+  background: var(--lu-bg);
+  color: var(--lu-fg);
+}
+.oc-buildup-neutral {
+  background: var(--nb-bg);
+  color: var(--nb-fg);
+}
+
+.oc-unreliable {
+  opacity: 0.55;
+}
+.oc-unreliable::after {
+  content: " *";
+  color: var(--warn);
+}
+.oc-quality-stale {
+  color: var(--warn);
+}
+.oc-quality-missing {
+  color: var(--bad);
+}
+
+/* #6 Futures row: slab history (scrolls) + a pinned live box at the end (always visible). */
+.oc-futures-body {
+  display: flex;
+  align-items: stretch;
+}
+.oc-futures-body .oc-futures-scroll {
+  flex: 1;
+  min-width: 0;
+}
+.oc-futures-livebox {
+  flex-shrink: 0;
+  width: calc(var(--oc-scale, 1) * 110px);
+  border-left: 2px solid var(--border-strong, #ccc);
+  padding: calc(var(--oc-scale, 1) * 3px) calc(var(--oc-scale, 1) * 6px);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--oc-scale, 1) * 2px);
+  background: #f0f8f3;
+}
+.oc-flb-title {
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  font-weight: 700;
+  color: var(--text-success, #1e8e3e);
+  text-transform: uppercase;
+}
+.oc-flb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: calc(var(--oc-scale, 1) * 10px);
+}
+.oc-flb-row span {
+  color: var(--muted, #6b7280);
+}
+
+/* #7 Embedded Market Capital. */
+.oc-cap-toggle {
+  align-self: flex-end;
+}
+.oc-cap-side-toggle {
+  display: inline-flex;
+  align-self: flex-end;
+  border: 1px solid var(--border-strong, #ccc);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.oc-cap-side-btn {
+  border: none;
+  background: var(--panel, #fff);
+  color: var(--text-secondary, #6b7280);
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  padding: calc(var(--oc-scale, 1) * 3px) calc(var(--oc-scale, 1) * 7px);
+  cursor: pointer;
+}
+.oc-cap-side-btn + .oc-cap-side-btn {
+  border-left: 1px solid var(--border-strong, #ccc);
+}
+.oc-cap-side-btn.oc-cap-side-active.oc-cap-side-bull {
+  background: #1e8e3e;
+  color: #fff;
+}
+.oc-cap-side-btn.oc-cap-side-active.oc-cap-side-bear {
+  background: #c62828;
+  color: #fff;
+}
+.oc-cap-livebox {
+  flex-shrink: 0;
+  width: calc(var(--oc-scale, 1) * 190px);
+  border-left: 2px solid var(--border-strong, #ccc);
+  padding: calc(var(--oc-scale, 1) * 5px) calc(var(--oc-scale, 1) * 10px);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--oc-scale, 1) * 4px);
+  background: #fbf7ef;
+}
+.oc-cap-livebox .oc-flb-title {
+  color: var(--brand-black, #222);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.oc-cap-clear {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted, #6b7280);
+  border-radius: 3px;
+  font-size: calc(var(--oc-scale, 1) * 8px);
+  padding: 0 calc(var(--oc-scale, 1) * 4px);
+  cursor: pointer;
+}
+.oc-cap-livebox .oc-cap-bull b {
+  color: #1e8e3e;
+}
+.oc-cap-livebox .oc-cap-bear b {
+  color: #c62828;
+}
+.oc-cap-verdict {
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  font-weight: 700;
+  color: var(--brand-black, #222);
+  margin-top: calc(var(--oc-scale, 1) * 2px);
+}
+.oc-cap-note {
+  font-size: calc(var(--oc-scale, 1) * 8px);
+  color: var(--warn, #a05a00);
+}
+/* Live cells become clickable targets while capital mode is on; tagged cells get a side ring. */
+.oc-cap-selectable {
+  cursor: pointer;
+}
+.oc-cap-selectable:hover {
+  outline: 1px dashed var(--border-strong, #999);
+  outline-offset: -1px;
+}
+/* Use a left border-strip (3px solid) as the primary indicator — more visible than a ring and
+   avoids !important background conflicts with oc-cell-itm/otm. */
+.oc-cap-bull {
+  border-left: 3px solid #1e8e3e !important;
+  background-color: rgba(30, 142, 62, 0.15) !important;
+}
+.oc-cap-bear {
+  border-left: 3px solid #c62828 !important;
+  background-color: rgba(198, 40, 40, 0.15) !important;
+}
+
+/* ---- Buildup filter chips ---- */
+.oc-buildup-filters {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--oc-scale, 1) * 8px);
+  padding: calc(var(--oc-scale, 1) * 2px) calc(var(--oc-scale, 1) * 4px);
+  flex-shrink: 0;
+}
+.oc-buildup-filter {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.oc-bf-label {
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.oc-bf-chip {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font-size: calc(var(--oc-scale, 1) * 9px);
+  font-weight: 700;
+  padding: calc(var(--oc-scale, 1) * 1px) calc(var(--oc-scale, 1) * 5px);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.oc-bf-chip:hover {
+  border-color: var(--accent);
+}
+.oc-bf-active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.oc-bf-clear {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: calc(var(--oc-scale, 1) * 10px);
+  cursor: pointer;
+  padding: 0 2px;
+}
+.oc-bf-clear:hover {
+  color: var(--bad);
+}
+
+/* ---- Capital inline totals ---- */
+.oc-cap-inline {
+  display: flex;
+  gap: calc(var(--oc-scale, 1) * 8px);
+  font-size: calc(var(--oc-scale, 1) * 10px);
+  font-weight: 600;
+  margin-left: auto;
+}
+.oc-cap-bar-bull {
+  color: #1e8e3e;
+}
+.oc-cap-bar-bear {
+  color: #c62828;
+}
+
+/* ---- Colors overlay panel ---- */
+.oc-colors-wrap {
+  align-self: flex-end;
+}
+.oc-colors-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.oc-colors-panel {
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  min-width: 260px;
+  max-width: 340px;
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  margin: 8px 8px 0 0;
+}
+.oc-colors-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.oc-colors-hint {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.oc-colors-close-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.oc-colors-reset-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  border-radius: 3px;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+.oc-colors-reset-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---- Color settings grid ---- */
+.oc-scg {
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr);
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.oc-scg-head {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+.oc-scg-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text);
+  padding-right: 4px;
+}
+.oc-scg-cell {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.oc-scg-color {
+  flex: 1;
+  height: 24px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  padding: 0;
+}
+.oc-scg-mnc {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 2px 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.oc-scg-mnc-on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.oc-scg-mnc-editing {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ---- Moneyness band editor ---- */
+.oc-mnc-editor {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+.oc-mnc-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.oc-mnc-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.oc-mnc-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+}
+.oc-mnc-band-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+}
+.oc-mnc-band-row select,
+.oc-mnc-band-row input[type="number"] {
+  font-size: 10px;
+  padding: 1px 3px;
+  width: 48px;
+}
+.oc-mnc-band-row select {
+  width: 52px;
+}
+
+/* ---- Buildup-direction text colors ---- */
+.oc-buildup-bullish {
+  color: #1e8e3e;
+}
+.oc-buildup-bearish {
+  color: #c62828;
+}
+
+/* ---- Strike width input ---- */
+.oc-strike-input {
+  width: calc(var(--oc-scale, 1) * 48px);
+  min-width: 0 !important;
+}
