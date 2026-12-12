@@ -1,11 +1,11 @@
 {
-  "version": "1.1.23",
-  "notes": "- BuildupOI: fix default 9:15–3:30 time range on open\n- BuildupOI: Buyer / Seller / Both column filter dropdown\n- BuildupOI: futures slab strip (horizontally scrollable, independent of range)",
+  "version": "1.1.24",
+  "notes": "- BuildupOI: fix end time defaulting to 1:30 instead of 3:30 on existing installs",
   "pub_date": "2026-12-13T00:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY01FK2NZa3ZqcFJRa0VwVVBISVZURFBpSC9nUksrdmVoWGI0Qm1jQzg5NmlUWlZwU3pySld4Y21PSTVwRjNmWE1aM0RvT2d4RWw1aGJrVnJRc292bEVUTGJlSFJlOUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTA4NDUzCWZpbGU6QnVpbGR1cCBUZXJtaW5hbF8xLjEuMjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4yMwp3c1RSQkpMY2dWbmYvZWJlY1NkdW56TzNRN3lEZFB6dWNJQ3VoaHFpRDBPa0I5eGV1V1JmMmpaanBzSzliMTB3SHYvRWZUMWR2THBaTEhEUjZ1S0VEZz09Cg==",
-      "url": "https://github.com/letsalgoit/buildup_terminal/releases/download/v1.1.23/Buildup.Terminal_1.1.23_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY01FK2NZa3ZqcGFpbHl6SllXSldIT3lrUnAzaFBTSWF1L1VibXdGdnVRZjZJZnVFaHV4L0dnNngwcVlWTitTRGFheG9TTHlQYzRUWVpVNTNsVTZVMUNNVDhSK2FuZ0FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTExMDY3CWZpbGU6QnVpbGR1cCBUZXJtaW5hbF8xLjEuMjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMS4yNAphRWwrSCtGWHBLSFA2ZmxpTHFEaTNZTHQxNmpheE9iLzJoN0xzbnBmamkwZFhya010U1FTUHdvWUdmOG5IbitqMVY1SjB3cGIwK0t4dCt0dUFmMm5DUT09Cg==",
+      "url": "https://github.com/letsalgoit/buildup_terminal/releases/download/v1.1.24/Buildup.Terminal_1.1.24_x64-setup.exe"
     }
   }
 }
