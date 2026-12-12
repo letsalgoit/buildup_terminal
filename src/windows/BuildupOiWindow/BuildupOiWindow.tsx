@@ -117,13 +117,16 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
   });
   const [fromTime, setFromTime] = useState(() => {
     const p = params.get("fromTime");
-    if (p != null) return p;
+    if (p != null && p !== "") return p;
     try { return localStorage.getItem("boi_win_from_time") || "09:15"; } catch { return "09:15"; }
   });
   const [toTime, setToTime] = useState(() => {
     const p = params.get("toTime");
-    if (p != null) return p;
+    if (p != null && p !== "") return p;
     try { return localStorage.getItem("boi_win_to_time") || "15:30"; } catch { return "15:30"; }
+  });
+  const [viewMode, setViewMode] = useState<"both" | "buyer" | "seller">(() => {
+    try { return (localStorage.getItem("boi_win_view_mode") as "both" | "buyer" | "seller") || "both"; } catch { return "both"; }
   });
 
   const prevHighestRef = useRef<{ call: number | null; put: number | null; initialized: boolean }>({
@@ -187,6 +190,9 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
   useEffect(() => {
     try { localStorage.setItem("boi_win_to_time", toTime); } catch {}
   }, [toTime]);
+  useEffect(() => {
+    try { localStorage.setItem("boi_win_view_mode", viewMode); } catch {}
+  }, [viewMode]);
 
   // Register this window in the popout registry so workspace snapshots capture it.
   useEffect(() => {
@@ -200,8 +206,8 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
       ts: Date.now(),
       expiry: null, futExpiry: null, interval: 5,
       callBuildupFilter: [], putBuildupFilter: [],
-      timeFrom: fromTime,
-      timeTo: toTime,
+      timeFrom: fromTime || "09:15",
+      timeTo: toTime || "15:30",
     });
   }, [popoutRegistrationId, symbol, mode, date, strikeWindow, fromTime, toTime]);
 
@@ -307,6 +313,9 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
   const strikes = chain?.strikes ?? [];
   const [fH, fM, fPeriod] = split12(fromTime, "09:15");
   const [tH, tM, tPeriod] = split12(toTime || "15:30", "15:30");
+  const showBuyer = viewMode !== "seller";
+  const showSeller = viewMode !== "buyer";
+  const isBoth = viewMode === "both";
 
   return (
     <div className="boi-win" style={{ "--boi-fs": fontSize } as React.CSSProperties}>
@@ -386,6 +395,17 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
           <button className={`boi-win-toggle-btn${mode === "back" ? " active" : ""}`} onClick={() => setMode("back")}>Back</button>
         </span>
 
+        <select
+          className="boi-win-view-sel"
+          value={viewMode}
+          onChange={(e) => setViewMode(e.target.value as "both" | "buyer" | "seller")}
+          title="Show buyer / seller columns"
+        >
+          <option value="both">Both</option>
+          <option value="buyer">Buyers</option>
+          <option value="seller">Sellers</option>
+        </select>
+
         {mode === "back" && (
           <>
             <input type="date" className="boi-win-date-input" value={date} onChange={(e) => setDate(e.target.value)} />
@@ -440,26 +460,18 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
           <table className="boi-win-table">
             <thead>
               <tr>
-                <th colSpan={3} className="boi-win-th-sub boi-win-th-buyer">Buyer Calls</th>
-                <th colSpan={3} className="boi-win-th-sub boi-win-th-seller">Seller Calls</th>
+                {showBuyer && <th colSpan={3} className="boi-win-th-sub boi-win-th-buyer">Buyer Calls</th>}
+                {showSeller && <th colSpan={3} className="boi-win-th-sub boi-win-th-seller">Seller Calls</th>}
                 <th className="boi-win-th-strike">Strike</th>
-                <th colSpan={3} className="boi-win-th-sub boi-win-th-seller">Seller Puts</th>
-                <th colSpan={3} className="boi-win-th-sub boi-win-th-buyer">Buyer Puts</th>
+                {showSeller && <th colSpan={3} className="boi-win-th-sub boi-win-th-seller">Seller Puts</th>}
+                {showBuyer && <th colSpan={3} className="boi-win-th-sub boi-win-th-buyer">Buyer Puts</th>}
               </tr>
               <tr>
-                <th className="boi-win-th-comp">LB</th>
-                <th className="boi-win-th-comp">LU</th>
-                <th className="boi-win-th-formula">|LB|−|LU|</th>
-                <th className="boi-win-th-comp boi-win-th-sep">SB</th>
-                <th className="boi-win-th-comp">SC</th>
-                <th className="boi-win-th-formula">|SB|−|SC|</th>
+                {showBuyer && <><th className="boi-win-th-comp">LB</th><th className="boi-win-th-comp">LU</th><th className="boi-win-th-formula">|LB|−|LU|</th></>}
+                {showSeller && <><th className={`boi-win-th-comp${isBoth ? " boi-win-th-sep" : ""}`}>SB</th><th className="boi-win-th-comp">SC</th><th className="boi-win-th-formula">|SB|−|SC|</th></>}
                 <th></th>
-                <th className="boi-win-th-comp boi-win-th-sep">SB</th>
-                <th className="boi-win-th-comp">SC</th>
-                <th className="boi-win-th-formula">|SB|−|SC|</th>
-                <th className="boi-win-th-comp boi-win-th-sep">LB</th>
-                <th className="boi-win-th-comp">LU</th>
-                <th className="boi-win-th-formula">|LB|−|LU|</th>
+                {showSeller && <><th className="boi-win-th-comp boi-win-th-sep">SB</th><th className="boi-win-th-comp">SC</th><th className="boi-win-th-formula">|SB|−|SC|</th></>}
+                {showBuyer && <><th className="boi-win-th-comp boi-win-th-sep">LB</th><th className="boi-win-th-comp">LU</th><th className="boi-win-th-formula">|LB|−|LU|</th></>}
               </tr>
             </thead>
             <tbody>
@@ -476,21 +488,21 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
                     onClick={() => setSelectedStrike(isSelected ? null : sp)}
                     style={{ cursor: "pointer" }}
                   >
-                    <td className="boi-win-comp-cell">{cc.lb !== 0 ? (sp === rawHighlights.cLB ? <span className="boi-win-raw-top">{fmt(cc.lb)}</span> : fmt(cc.lb)) : ""}</td>
-                    <td className="boi-win-comp-cell">{cc.lu !== 0 ? (sp === rawHighlights.cLU ? <span className="boi-win-raw-top">{fmt(cc.lu)}</span> : fmt(cc.lu)) : ""}</td>
-                    <DiffCell val={cc.buyerDiff} isHigh={sp === highlights.callBuyerHigh} isSec={sp === highlights.callBuyerSec} />
-                    <td className="boi-win-comp-cell boi-win-cell-sep">{cc.sb !== 0 ? (sp === rawHighlights.cSB ? <span className="boi-win-raw-top">{fmt(cc.sb)}</span> : fmt(cc.sb)) : ""}</td>
-                    <td className="boi-win-comp-cell">{cc.sc !== 0 ? (sp === rawHighlights.cSC ? <span className="boi-win-raw-top">{fmt(cc.sc)}</span> : fmt(cc.sc)) : ""}</td>
-                    <DiffCell val={cc.sellerDiff} isHigh={sp === highlights.callSellerHigh} isSec={sp === highlights.callSellerSec} />
+                    {showBuyer && <td className="boi-win-comp-cell">{cc.lb !== 0 ? (sp === rawHighlights.cLB ? <span className="boi-win-raw-top">{fmt(cc.lb)}</span> : fmt(cc.lb)) : ""}</td>}
+                    {showBuyer && <td className="boi-win-comp-cell">{cc.lu !== 0 ? (sp === rawHighlights.cLU ? <span className="boi-win-raw-top">{fmt(cc.lu)}</span> : fmt(cc.lu)) : ""}</td>}
+                    {showBuyer && <DiffCell val={cc.buyerDiff} isHigh={sp === highlights.callBuyerHigh} isSec={sp === highlights.callBuyerSec} />}
+                    {showSeller && <td className={`boi-win-comp-cell${isBoth ? " boi-win-cell-sep" : ""}`}>{cc.sb !== 0 ? (sp === rawHighlights.cSB ? <span className="boi-win-raw-top">{fmt(cc.sb)}</span> : fmt(cc.sb)) : ""}</td>}
+                    {showSeller && <td className="boi-win-comp-cell">{cc.sc !== 0 ? (sp === rawHighlights.cSC ? <span className="boi-win-raw-top">{fmt(cc.sc)}</span> : fmt(cc.sc)) : ""}</td>}
+                    {showSeller && <DiffCell val={cc.sellerDiff} isHigh={sp === highlights.callSellerHigh} isSec={sp === highlights.callSellerSec} />}
                     <td className={`boi-win-strike-cell${isAtm ? " boi-win-strike-atm" : ""}`}>
                       {sp.toLocaleString("en-IN")}
                     </td>
-                    <td className="boi-win-comp-cell boi-win-cell-sep">{pc.sb !== 0 ? (sp === rawHighlights.pSB ? <span className="boi-win-raw-top">{fmt(pc.sb)}</span> : fmt(pc.sb)) : ""}</td>
-                    <td className="boi-win-comp-cell">{pc.sc !== 0 ? (sp === rawHighlights.pSC ? <span className="boi-win-raw-top">{fmt(pc.sc)}</span> : fmt(pc.sc)) : ""}</td>
-                    <DiffCell val={pc.sellerDiff} isHigh={sp === highlights.putSellerHigh} isSec={sp === highlights.putSellerSec} />
-                    <td className="boi-win-comp-cell boi-win-cell-sep">{pc.lb !== 0 ? (sp === rawHighlights.pLB ? <span className="boi-win-raw-top">{fmt(pc.lb)}</span> : fmt(pc.lb)) : ""}</td>
-                    <td className="boi-win-comp-cell">{pc.lu !== 0 ? (sp === rawHighlights.pLU ? <span className="boi-win-raw-top">{fmt(pc.lu)}</span> : fmt(pc.lu)) : ""}</td>
-                    <DiffCell val={pc.buyerDiff} isHigh={sp === highlights.putBuyerHigh} isSec={sp === highlights.putBuyerSec} />
+                    {showSeller && <td className="boi-win-comp-cell boi-win-cell-sep">{pc.sb !== 0 ? (sp === rawHighlights.pSB ? <span className="boi-win-raw-top">{fmt(pc.sb)}</span> : fmt(pc.sb)) : ""}</td>}
+                    {showSeller && <td className="boi-win-comp-cell">{pc.sc !== 0 ? (sp === rawHighlights.pSC ? <span className="boi-win-raw-top">{fmt(pc.sc)}</span> : fmt(pc.sc)) : ""}</td>}
+                    {showSeller && <DiffCell val={pc.sellerDiff} isHigh={sp === highlights.putSellerHigh} isSec={sp === highlights.putSellerSec} />}
+                    {showBuyer && <td className="boi-win-comp-cell boi-win-cell-sep">{pc.lb !== 0 ? (sp === rawHighlights.pLB ? <span className="boi-win-raw-top">{fmt(pc.lb)}</span> : fmt(pc.lb)) : ""}</td>}
+                    {showBuyer && <td className="boi-win-comp-cell">{pc.lu !== 0 ? (sp === rawHighlights.pLU ? <span className="boi-win-raw-top">{fmt(pc.lu)}</span> : fmt(pc.lu)) : ""}</td>}
+                    {showBuyer && <DiffCell val={pc.buyerDiff} isHigh={sp === highlights.putBuyerHigh} isSec={sp === highlights.putBuyerSec} />}
                   </tr>
                 );
               })}
@@ -498,6 +510,66 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
           </table>
         )}
       </div>
+
+      {chain && (
+        <div className="boi-win-fut-slab">
+          <div className="boi-win-fut-head">
+            <span className="boi-win-fut-title">
+              Futures{chain.futures.trading_symbol ? `: ${chain.futures.trading_symbol}` : ""}
+            </span>
+            <span className="boi-win-fut-stats">
+              LTP: <b>{chain.futures.live?.ltp != null ? fmt(chain.futures.live.ltp) : "—"}</b>
+              {" · "}OI: <b>{chain.futures.live?.oi != null ? fmt(chain.futures.live.oi) : "—"}</b>
+              {chain.futures.day_oi_change != null && (
+                <>{" · "}Day OI Δ: <b>{chain.futures.day_oi_change >= 0 ? "+" : ""}{fmt(chain.futures.day_oi_change)}</b></>
+              )}
+              {chain.futures.day_buildup && (
+                <>{" · "}<span className={`boi-win-fut-badge boi-win-fut-badge-${chain.futures.day_buildup.toLowerCase()}`}>{chain.futures.day_buildup}</span></>
+              )}
+            </span>
+          </div>
+          {chain.futures.instrument_id != null && chain.futures.slabs.length > 0 && (
+            <div className="boi-win-fut-scroll-wrap">
+              <table className="boi-win-fut-table">
+                <thead>
+                  <tr>
+                    <th className="boi-win-fut-metric-label"></th>
+                    {chain.futures.slabs.map((s) => (
+                      <th key={s.snapshot_ts} className="boi-win-fut-th">{slabTimeIST(s.snapshot_ts)}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="boi-win-fut-metric-label">LTP</td>
+                    {chain.futures.slabs.map((s) => (
+                      <td key={s.snapshot_ts} className="boi-win-fut-cell">{s.ltp != null ? fmt(s.ltp) : ""}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="boi-win-fut-metric-label">OI</td>
+                    {chain.futures.slabs.map((s) => (
+                      <td key={s.snapshot_ts} className="boi-win-fut-cell">{s.oi != null ? fmt(s.oi) : ""}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="boi-win-fut-metric-label">OI Δ</td>
+                    {chain.futures.slabs.map((s) => (
+                      <td key={s.snapshot_ts} className="boi-win-fut-cell">{s.oi_diff != null ? (s.oi_diff >= 0 ? "+" : "") + fmt(s.oi_diff) : ""}</td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="boi-win-fut-metric-label">Label</td>
+                    {chain.futures.slabs.map((s) => (
+                      <td key={s.snapshot_ts} className={`boi-win-fut-cell boi-win-fut-lbl${s.label ? ` boi-win-fut-lbl-${s.label.toLowerCase()}` : ""}`}>{s.label ?? ""}</td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
