@@ -123,7 +123,7 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
   const [toTime, setToTime] = useState(() => {
     const p = params.get("toTime");
     if (p != null && p !== "") return p;
-    try { return localStorage.getItem("boi_win_to_time") || "15:30"; } catch { return "15:30"; }
+    try { return localStorage.getItem("boi_win_to_time_v2") || "15:30"; } catch { return "15:30"; }
   });
   const [viewMode, setViewMode] = useState<"both" | "buyer" | "seller">(() => {
     try { return (localStorage.getItem("boi_win_view_mode") as "both" | "buyer" | "seller") || "both"; } catch { return "both"; }
@@ -188,7 +188,7 @@ export function BuildupOiWindow({ params, popoutRegistrationId }: { params: URLS
     try { localStorage.setItem("boi_win_from_time", fromTime); } catch {}
   }, [fromTime]);
   useEffect(() => {
-    try { localStorage.setItem("boi_win_to_time", toTime); } catch {}
+    try { localStorage.setItem("boi_win_to_time_v2", toTime); } catch {}
   }, [toTime]);
   useEffect(() => {
     try { localStorage.setItem("boi_win_view_mode", viewMode); } catch {}
